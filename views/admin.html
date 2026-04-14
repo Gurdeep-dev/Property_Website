@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel - Land Sale</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- TOP STRIP -->
+  <div class="top-strip">
+    <div class="container-strip">
+      <div class="strip-left">
+        <span class="strip-item">📞 <a href="tel:+917055377947">+917055377947</a></span>
+        <span class="strip-item">✉️ <a href="mailto:support@landsale.com">support@landsale.com</a></span>
+      </div>
+      <div class="strip-right">
+        <a href="/" class="strip-link">Home</a>
+        <a href="/terms" class="strip-link">Terms & Conditions</a>
+        <a href="/privacy" class="strip-link">Privacy Policy</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="logo">🌍 Best Property - Admin</div>
+      <nav>
+        <ul>
+          <li><a href="/">View Site</a></li>
+          <li><a href="/admin">Admin Panel</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <div class="admin-container">
+      <!-- SIDEBAR -->
+      <aside class="admin-sidebar">
+        <ul>
+          <li><a href="#" data-section="add-land" class="sidebar-link active">➕ Add Land</a></li>
+          <li><a href="#" data-section="manage-lands" class="sidebar-link">📋 Manage Lands</a></li>
+          <li><a href="#" data-section="inquiries" class="sidebar-link">📧 Inquiries</a></li>
+        </ul>
+      </aside>
+
+      <!-- CONTENT AREA -->
+      <div class="admin-content">
+        <!-- ADD LAND SECTION -->
+        <section class="admin-section active" id="add-land">
+          <h2 class="section-title">Add New Land</h2>
+
+          <div id="addLandMessage" class="alert"></div>
+
+          <form id="addLandForm" enctype="multipart/form-data">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="landTitle">Land Title *</label>
+                <input type="text" id="landTitle" name="title" required>
+              </div>
+              <div class="form-group">
+                <label for="landLocation">Location *</label>
+                <input type="text" id="landLocation" name="location" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="landArea">Area (sq. ft.) *</label>
+                <input type="number" id="landArea" name="area" required>
+              </div>
+              <div class="form-group">
+                <label for="landPrice">Price ($) *</label>
+                <input type="number" id="landPrice" name="price" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="landDescription">Description</label>
+              <textarea id="landDescription" name="description"
+                placeholder="Describe the land property..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="landFeatures">Features (comma-separated)</label>
+              <input type="text" id="landFeatures" name="features"
+                placeholder="e.g., Water access, Good road, Clear title">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="landImage">Land Image *</label>
+                <input type="file" id="landImage" name="image" accept="image/*" required>
+              </div>
+              <div class="form-group">
+                <label for="landVideo">Land Video</label>
+                <input type="file" id="landVideo" name="video" accept="video/*">
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add Land</button>
+          </form>
+        </section>
+
+        <!-- MANAGE LANDS SECTION -->
+        <section class="admin-section" id="manage-lands">
+          <h2 class="section-title">Manage Lands</h2>
+
+          <div id="manageLandsMessage" class="alert"></div>
+
+          <div class="table-responsive">
+            <table id="landsTable">
+              <thead>
+                <tr>
+                  <th>Title</th>
+                  <th>Location</th>
+                  <th>Area (sq.ft.)</th>
+                  <th>Price</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="landsTableBody">
+                <tr>
+                  <td colspan="5" style="text-align: center;">Loading lands...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- INQUIRIES SECTION -->
+        <section class="admin-section" id="inquiries">
+          <h2 class="section-title">Land Inquiries</h2>
+
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Land</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inquiriesTableBody">
+                <tr>
+                  <td colspan="7" style="text-align: center;">Loading inquiries...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>About Us</h3>
+        <p>Admin dashboard for Land Sale management.</p>
+      </div>
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="/">Home</a>
+        <a href="#lands">Properties</a>
+      </div>
+      <div class="footer-section">
+        <h3>Support</h3>
+        <p>Email: <a href="mailto:support@landsale.com">support@landsale.com</a></p>
+      </div>
+    </div>
+    <hr style="border: none; border-top: 1px solid rgba(255,255,255,0.3); margin: 1rem 0;">
+    <p>&copy; 2026 Land Sale Admin. All rights reserved.</p>
+  </footer>
+
+  <!-- EDIT LAND MODAL -->
+  <div id="editLandModal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" onclick="closeEditModal()">&times;</span>
+      <h2>Edit Land</h2>
+      <form id="editLandForm">
+        <input type="hidden" id="editLandId">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editLandTitle">Land Title</label>
+            <input type="text" id="editLandTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="editLandLocation">Location</label>
+            <input type="text" id="editLandLocation" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editLandArea">Area (sq. ft.)</label>
+            <input type="number" id="editLandArea" required>
+          </div>
+          <div class="form-group">
+            <label for="editLandPrice">Price ($)</label>
+            <input type="number" id="editLandPrice" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="editLandDescription">Description</label>
+          <textarea id="editLandDescription"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js"></script>
+</body>
+
+</html>

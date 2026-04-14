@@ -1,0 +1,27 @@
+# SEO Robots Configuration
+User-agent: *
+Allow: /
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Disallow admin and data management pages
+Disallow: /admin
+Disallow: /data-management
+Disallow: /api/
+
+# Crawl delay (time in seconds between requests)
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: https://landsale.com/sitemap.xml
+
+# Rules for Google Bot
+User-agent: Googlebot
+Allow: /
+Crawl-delay: 0.5
+
+# Rules for Bing Bot
+User-agent: Bingbot
+Allow: /
+Crawl-delay: 1

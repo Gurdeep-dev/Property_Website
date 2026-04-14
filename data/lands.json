@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1776144865720",
+    "title": "Testing",
+    "description": "Best property",
+    "location": "Noida",
+    "area": "120",
+    "price": "454",
+    "features": [],
+    "image": "image-1776144865713-831803512.jpg",
+    "video": null,
+    "createdAt": "2026-04-14T05:34:25.720Z"
+  },
+  {
+    "id": "1776145643866",
+    "title": "sdfsa",
+    "description": "sfdhhj",
+    "location": "jkkjk",
+    "area": "76",
+    "price": "787",
+    "features": [],
+    "image": "image-1776145643863-322142068.jpg",
+    "video": null,
+    "createdAt": "2026-04-14T05:47:23.867Z"
+  },
+  {
+    "id": "1776146763184",
+    "title": "Tesubg",
+    "description": "sdfjk",
+    "location": "jjnns",
+    "area": 8787,
+    "price": 9877,
+    "features": [],
+    "image": "image-1776146763182-915468848.jpg",
+    "video": null,
+    "createdAt": "2026-04-14T06:06:03.184Z"
+  },
+  {
+    "id": "1776146984285",
+    "title": "Yssjh",
+    "description": "yesjsfnk",
+    "location": "njhsj",
+    "area": 78,
+    "price": 89787,
+    "features": [],
+    "image": "image-1776146984283-783809845.jpg",
+    "video": null,
+    "createdAt": "2026-04-14T06:09:44.285Z"
+  },
+  {
+    "id": "1776151456387",
+    "title": "sdf",
+    "description": "343sdfsdf",
+    "location": "sdfs",
+    "area": 4,
+    "price": 34,
+    "features": [],
+    "image": "image-1776151455881-641498259.jpg",
+    "video": "video-1776151455885-791020427.mp4",
+    "createdAt": "2026-04-14T07:24:16.387Z"
+  },
+  {
+    "id": "1776151809860",
+    "title": "sdfs",
+    "description": "sfsfd",
+    "location": "sfda",
+    "area": 34,
+    "price": 343,
+    "features": [],
+    "image": "image-1776151809412-229544321.jpg",
+    "video": "video-1776151809415-503464632.mp4",
+    "createdAt": "2026-04-14T07:30:09.860Z"
+  }
+]

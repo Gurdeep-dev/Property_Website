@@ -1,0 +1,24 @@
+[
+  {
+    "id": "1776014051437",
+    "landId": "",
+    "landTitle": "General Inquiry",
+    "name": "Gurdeep kumar",
+    "email": "gurdeepkumar7310@gmail.com",
+    "phone": "07310719637",
+    "message": "Test",
+    "status": "resolved",
+    "createdAt": "2026-04-12T17:14:11.438Z"
+  },
+  {
+    "id": "1776014059149",
+    "landId": "",
+    "landTitle": "General Inquiry",
+    "name": "Gurdeep kumar",
+    "email": "gurdeepkumar7310@gmail.com",
+    "phone": "7310719637",
+    "message": "Test",
+    "status": "new",
+    "createdAt": "2026-04-12T17:14:19.149Z"
+  }
+]
