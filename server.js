@@ -11,6 +11,10 @@ const fs = require('fs');
 const landRoutes = require('./routes/lands');
 const adminRoutes = require('./routes/admin');
 const inquiryRoutes = require('./routes/inquiry');
+const authRoutes = require('./routes/auth');
+
+// Import middleware
+const { adminAuthMiddleware } = require('./middleware/auth');
 
 // Import data backup utility
 const dataBackup = require('./utils/dataBackup');
@@ -39,16 +43,35 @@ if (!fs.existsSync(landsFile)) {
 
 // Routes
 app.use('/api/lands', landRoutes);
-app.use('/api/admin', adminRoutes);
+app.use('/api/admin', authRoutes); // Auth routes (without middleware)
+app.use('/api/admin', adminAuthMiddleware, adminRoutes); // Protected admin routes
+// Inquiry routes - all are protected by admin auth for viewing, update
+// Public users can only POST /api/inquiry/create (handled by public endpoint)
 app.use('/api/inquiry', inquiryRoutes);
 
-// View routes
+// View routes - Public
 app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'views', 'index.html'));
 });
 
+app.get('/admin-login', (req, res) => {
+  res.sendFile(path.join(__dirname, 'views', 'admin-login.html'));
+});
+
 app.get('/admin', (req, res) => {
-  res.sendFile(path.join(__dirname, 'views', 'admin.html'));
+  // Check if token is provided in query or headers
+  const token = req.query.token || req.headers.authorization?.split(' ')[1];
+  
+  // If token provided, verify it
+  if (token) {
+    const { verifyToken } = require('./middleware/auth');
+    if (verifyToken(token)) {
+      return res.sendFile(path.join(__dirname, 'views', 'admin.html'));
+    }
+  }
+  
+  // If no valid token, redirect to login
+  res.redirect('/admin-login');
 });
 
 app.get('/terms', (req, res) => {

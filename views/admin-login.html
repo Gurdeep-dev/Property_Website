@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Login - Land Sale</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body.auth-page {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #2c5f2d 0%, #0997e0 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .container-fluid {
+      width: 100%;
+      padding: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+</head>
+
+<body class="auth-page">
+  <div class="auth-container">
+    <div class="auth-box">
+      <div class="auth-header">
+        <img src="/uploads/Static-images/Logo4.jpg" alt="Best Property Logo" style="height: 100px; width: 150px; object-fit: contain; margin-bottom: 1rem;">
+        <h1>Admin Access</h1>
+        <p>Enter your PIN to access the admin panel</p>
+      </div>
+
+      <form id="authForm" class="auth-form">
+        <!-- PIN Input Method -->
+        <div id="pinMethod">
+          <div class="auth-form">
+            <div class="pin-input-group" id="pinInputGroup">
+              <input type="password" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input type="password" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input type="password" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input type="password" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input type="password" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+              <input type="password" class="pin-input" maxlength="1" inputmode="numeric" pattern="[0-9]" />
+            </div>
+
+            <input type="hidden" id="pinValue" value="">
+          </div>
+        </div>
+
+        <!-- Password Input Method -->
+        <div id="passwordMethod">
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div style="position: relative;">
+              <input type="password" id="password" name="password" placeholder="Enter your password" required>
+              <button type="button" class="toggle-password" title="Show/Hide Password"
+                style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--primary-color);">
+                <i class="fas fa-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-error" id="authError"></div>
+
+        <button type="submit" class="auth-button" id="authSubmitBtn">Verify PIN</button>
+
+        <!-- Toggle between PIN and Password -->
+        <div class="auth-footer">
+          <p class="auth-info">
+            Want to use password instead?
+            <button type="button" id="toggleMethodBtn" class="toggle-btn"
+              style="background: none; border: none; cursor: pointer; color: var(--primary-color); font-weight: 600; text-decoration: underline;">
+              Switch to Password
+            </button>
+          </p>
+        </div>
+      </form>
+
+      <div class="auth-footer">
+        <a href="/">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentAuthMethod = 'pin'; // 'pin' or 'password'
+
+    // PIN Input Handling
+    const pinInputs = document.querySelectorAll('.pin-input');
+    const pinValue = document.getElementById('pinValue');
+    const toggleMethodBtn = document.getElementById('toggleMethodBtn');
+    const pinMethod = document.getElementById('pinMethod');
+    const passwordMethod = document.getElementById('passwordMethod');
+    const authForm = document.getElementById('authForm');
+    const authError = document.getElementById('authError');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const togglePasswordBtn = document.querySelector('.toggle-password');
+
+    // PIN Input Auto-focus
+    pinInputs.forEach((input, index) => {
+      input.addEventListener('input', (e) => {
+        if (e.target.value) {
+          e.target.classList.add('filled');
+          if (index < pinInputs.length - 1) {
+            pinInputs[index + 1].focus();
+          }
+        } else {
+          e.target.classList.remove('filled');
+        }
+        updatePinValue();
+      });
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !e.target.value && index > 0) {
+          pinInputs[index - 1].focus();
+        }
+      });
+
+      input.addEventListener('paste', (e) => {
+        e.preventDefault();
+        const pastedData = (e.clipboardData || window.clipboardData).getData('text');
+        if (/^\d+$/.test(pastedData)) {
+          pastedData.split('').forEach((char, i) => {
+            if (i < pinInputs.length) {
+              pinInputs[i].value = char;
+              pinInputs[i].classList.add('filled');
+            }
+          });
+          updatePinValue();
+        }
+      });
+    });
+
+    function updatePinValue() {
+      const pin = Array.from(pinInputs).map(input => input.value).join('');
+      pinValue.value = pin;
+
+    //   // Auto-submit if PIN is complete
+    //   if (pin.length === 6) {
+    //     authSubmitBtn.click();
+    //   }
+    }
+
+    // Toggle between PIN and Password methods
+    toggleMethodBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      currentAuthMethod = currentAuthMethod === 'pin' ? 'password' : 'pin';
+
+      if (currentAuthMethod === 'password') {
+        pinMethod.style.display = 'none';
+        passwordMethod.style.display = 'block';
+        toggleMethodBtn.textContent = 'Switch to PIN';
+        authForm.style.display = 'none';
+        document.getElementById('password').focus();
+      } else {
+        pinMethod.style.display = 'block';
+        passwordMethod.style.display = 'none';
+        toggleMethodBtn.textContent = 'Switch to Password';
+        authForm.style.display = 'block';
+        pinInputs[0].focus();
+      }
+
+      authError.classList.remove('show');
+    });
+
+    // Password visibility toggle
+    if (togglePasswordBtn) {
+      togglePasswordBtn.addEventListener('click', () => {
+        const passwordInput = document.getElementById('password');
+        const icon = togglePasswordBtn.querySelector('i');
+
+        if (passwordInput.type === 'password') {
+          passwordInput.type = 'text';
+          icon.classList.remove('fa-eye');
+          icon.classList.add('fa-eye-slash');
+        } else {
+          passwordInput.type = 'password';
+          icon.classList.remove('fa-eye-slash');
+          icon.classList.add('fa-eye');
+        }
+      });
+    }
+
+    // Form submission
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      let authData = {};
+      if (currentAuthMethod === 'pin') {
+        authData = { pin: pinValue.value };
+      } else {
+        authData = { password: document.getElementById('password').value };
+      }
+
+      try {
+        const response = await fetch('/api/admin/auth', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(authData)
+        });
+
+        const result = await response.json();
+        if (result.success) {
+          // Store auth token
+          localStorage.setItem('adminToken', result.token);
+          authError.classList.remove('show');
+          // Redirect to admin panel with token in URL
+          window.location.href = '/admin?token=' + encodeURIComponent(result.token);
+        } else {
+          showError(result.message || 'Invalid PIN/Password. Please try again.');
+        }
+      } catch (error) {
+        showError('Error connecting to server. Please try again.');
+        console.error('Auth error:', error);
+      }
+    });
+
+    function showError(message) {
+      authError.textContent = message;
+      authError.classList.add('show');
+      authError.style.display = 'block';
+
+      if (currentAuthMethod === 'pin') {
+        pinInputs.forEach(input => input.value = '');
+        pinInputs[0].focus();
+        pinValue.value = '';
+      }
+    }
+
+    // Initialize - focus on first pin input
+    pinInputs[0].focus();
+
+    // Security: Clear auth data on page unload
+    window.addEventListener('beforeunload', () => {
+      pinInputs.forEach(input => input.value = '');
+      if (document.getElementById('password')) {
+        document.getElementById('password').value = '';
+      }
+    });
+  </script>
+</body>
+
+</html>

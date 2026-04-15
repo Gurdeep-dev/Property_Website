@@ -1,5 +1,87 @@
 // Admin panel functionality
 
+// ==================== AUTHENTICATION HANDLING ====================
+// Get auth token from localStorage or URL query parameter
+function getAuthToken() {
+  let token = localStorage.getItem('adminToken');
+  
+  // If not in localStorage, try to get from URL query parameter
+  if (!token) {
+    const urlParams = new URLSearchParams(window.location.search);
+    token = urlParams.get('token');
+    if (token) {
+      localStorage.setItem('adminToken', token);
+    }
+  }
+  
+  return token;
+}
+
+// Handle authentication errors (401 Unauthorized)
+function handleAuthError() {
+  console.warn('Authentication failed or token expired');
+  localStorage.removeItem('adminToken');
+  alert('Your session has expired. Please login again.');
+  window.location.href = '/admin-login';
+}
+
+// Redirect to login if not authenticated
+function checkAuth() {
+  const token = getAuthToken();
+  if (!token) {
+    window.location.href = '/admin-login';
+  }
+}
+
+// Add auth token to fetch headers
+function getFetchHeaders(isFormData = false) {
+  const headers = {
+    'Authorization': `Bearer ${getAuthToken()}`
+  };
+  
+  if (!isFormData) {
+    headers['Content-Type'] = 'application/json';
+  }
+  
+  return headers;
+}
+
+// Enhanced fetch wrapper to handle auth errors
+async function fetchWithAuth(url, options = {}) {
+  try {
+    const response = await fetch(url, {
+      ...options,
+      headers: {
+        ...getFetchHeaders(!options.body || typeof options.body === 'string'),
+        ...options.headers
+      }
+    });
+
+    // If unauthorized, logout
+    if (response.status === 401) {
+      handleAuthError();
+      return null;
+    }
+
+    return response;
+  } catch (error) {
+    console.error('Fetch error:', error);
+    throw error;
+  }
+}
+
+// Logout function
+function logout() {
+  if (confirm('Are you sure you want to logout?')) {
+    localStorage.removeItem('adminToken');
+    window.location.href = '/admin-login';
+  }
+}
+
+// Check authentication on page load
+checkAuth();
+
+// ==================== SECTION SWITCHING ====================
 // Switch between sections
 document.addEventListener('DOMContentLoaded', () => {
   const sidebarLinks = document.querySelectorAll('.sidebar-link');
@@ -75,6 +157,9 @@ async function handleAddLand(e) {
   try {
     const response = await fetch('/api/admin/upload-land', {
       method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${getAuthToken()}`
+      },
       body: formData
     });
 
@@ -103,7 +188,9 @@ async function handleAddLand(e) {
 // Load Manage Lands
 async function loadManageLands() {
   try {
-    const response = await fetch('/api/admin/all');
+    const response = await fetch('/api/admin/all', {
+      headers: getFetchHeaders()
+    });
     const lands = await response.json();
 
     const tbody = document.getElementById('landsTableBody');
@@ -134,7 +221,9 @@ async function loadManageLands() {
 // Open Edit Modal
 async function openEditModal(landId) {
   try {
-    const response = await fetch(`/api/admin/detail/${landId}`);
+    const response = await fetch(`/api/admin/detail/${landId}`, {
+      headers: getFetchHeaders()
+    });
     const land = await response.json();
 
     document.getElementById('editLandId').value = land.id;
@@ -171,9 +260,7 @@ async function handleEditLand(e) {
   try {
     const response = await fetch(`/api/admin/${landId}`, {
       method: 'PUT',
-      headers: {
-        'Content-Type': 'application/json'
-      },
+      headers: getFetchHeaders(),
       body: JSON.stringify(updateData)
     });
 
@@ -197,9 +284,9 @@ async function deleteLand(landId) {
   if (confirm('Are you sure you want to delete this land? This action cannot be undone.')) {
     try {
       const response = await fetch(`/api/admin/${landId}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: getFetchHeaders()
       });
-
       const result = await response.json();
 
       if (result.success) {
@@ -218,7 +305,9 @@ async function deleteLand(landId) {
 // Load Inquiries
 async function loadInquiries() {
   try {
-    const response = await fetch('/api/inquiry/all');
+    const response = await fetch('/api/inquiry/all', {
+      headers: getFetchHeaders()
+    });
     const inquiries = await response.json();
 
     const tbody = document.getElementById('inquiriesTableBody');
@@ -259,6 +348,7 @@ async function updateInquiryStatus(inquiryId, status) {
     const response = await fetch(`/api/inquiry/${inquiryId}/status`, {
       method: 'PUT',
       headers: {
+        ...getFetchHeaders(),
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({ status })
@@ -279,7 +369,9 @@ async function updateInquiryStatus(inquiryId, status) {
 
 // View Inquiry Details
 function viewInquiryDetails(inquiryId) {
-  fetch('/api/inquiry/all')
+  fetch('/api/inquiry/all', {
+    headers: getFetchHeaders()
+  })
     .then(res => res.json())
     .then(inquiries => {
       const inquiry = inquiries.find(i => i.id === inquiryId);

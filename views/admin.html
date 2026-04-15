@@ -30,15 +30,43 @@
   <!-- HEADER -->
   <header>
     <div class="container">
-      <div class="logo">🌍 Best Property - Admin</div>
-      <nav>
+      <div class="logo-container" style="display: flex; align-items: center; gap: 1rem; margin: 0;">
+        <img src="/uploads/Static-images/Logo4.jpg" alt="Best Property Logo" style="height: 60px; width: 100px; object-fit: contain;">
+        <div style="color: var(--secondary-color); font-weight: 600;">Admin Panel</div>
+      </div>
+      <div class="hamburger" id="mobileMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav id="adminNav">
         <ul>
           <li><a href="/">View Site</a></li>
           <li><a href="/admin">Admin Panel</a></li>
+          <li><button onclick="logout()" title="Logout" style="background: none; border: none; color: inherit; cursor: pointer; font-size: 1rem; padding: 0; text-align: left;">🔓 Logout</button></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById('mobileMenuToggle');
+    const nav = document.getElementById('adminNav');
+    
+    if (hamburger) {
+      hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        nav.classList.toggle('active');
+      });
+
+      // Close menu when a link is clicked
+      nav.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        nav.classList.remove('active');
+      });
+    }
+  </script>
 
   <!-- MAIN CONTENT -->
   <main class="container">

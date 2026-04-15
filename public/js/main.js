@@ -1,3 +1,28 @@
+// Mobile menu toggle functionality
+document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger');
+  const nav = document.querySelector('nav');
+
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      if (nav) {
+        nav.classList.toggle('active');
+      }
+    });
+
+    // Close menu when a link is clicked
+    if (nav) {
+      nav.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    }
+  }
+});
+
 let currentLandId = null;
 
 // Function to load and display lands
