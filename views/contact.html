@@ -26,6 +26,31 @@
     "email": "support@landsale.com"
   }
   </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+  const hamburger = document.querySelector('.hamburger');
+  const nav = document.querySelector('nav');
+
+  if (hamburger) {
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      if (nav) {
+        nav.classList.toggle('active');
+      }
+    });
+
+    // Close menu when a link is clicked
+    if (nav) {
+      nav.addEventListener('click', (e) => {
+        if (e.target.tagName === 'A') {
+          hamburger.classList.remove('active');
+          nav.classList.remove('active');
+        }
+      });
+    }
+  }
+});
+  </script>
   
   <title>Contact Us - Land Sale | Get Expert Land Property Consultation</title>
   <link rel="stylesheet" href="/css/style.css">
@@ -53,12 +78,23 @@
   <!-- HEADER -->
   <header>
     <div class="container">
-      <div class="logo">🌍 Best Property</div>
+      <a href="/" class="logo-link">
+        <div class="logo"><img src="/uploads/Static-images/Logo8.jpg" alt="Best Property Land Advisor"
+            style="height: 80px; width: 130px; object-fit: contain;"></div>
+      </a>
+
+      <div class="hamburger" id="mainMenuToggle">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
       <nav>
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/about">About</a></li>
-          <li><a href="/contact">Contact</a></li>
+           <li><a href="/terms">Terms</a></li>
+           <li></li><a href="/privacy">Privacy</a></li>
           <!-- <li><a href="/admin">Admin</a></li> -->
         </ul>
       </nav>

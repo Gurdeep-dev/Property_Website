@@ -51,12 +51,11 @@ async function loadLands() {
               <strong>Features:</strong> ${land.features.join(', ')}
             </div>
           ` : ''}
-          ${land.description ? `<p style="margin-bottom: 1rem; color: #666; font-size: 0.9rem;">${land.description}</p>` : ''}
+          ${land.description ? `<p style="margin-bottom: 1rem; color: #666; font-size: 1.2rem;">${land.description}</p>` : ''}
           <div class="land-card-footer">
             <button class="btn" onclick="openInquiryModal('${land.id}', '${land.title}')">Send Inquiry</button>
             ${land.video ? `
-              <a href="/uploads/videos/${land.video}" target="_blank" class="btn">View Video</a>
-            ` : ''}
+              <a href="/uploads/videos/${land.video}" target="_blank" class="btn" style="font-weight: 700; text-align: center;">View Video</a>` : ''}
           </div>
         </div>
       </div>
